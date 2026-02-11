@@ -4,6 +4,11 @@ def get_list_of_log():
 
 def get_list_of_source(get_list_of_log):
     get_list_of_log = get_list_of_log()
-    for_return = list(map(lambda list:list[1],filter(lambda list:not list[1].startswith("10.") and not list[1].startswith("192.168"),get_list_of_log)))
+    for_return = list(map(lambda list:list,filter(lambda list:not list[1].startswith("10.") and not list[1].startswith("192.168"),get_list_of_log)))
     return for_return
-print(get_list_of_source(get_list_of_log))
+
+def sensitive_port(get_list_of_source):
+    get_list_of_source = get_list_of_source(get_list_of_log)
+    list_sensitive_port = list(map(lambda list: list ,filter(lambda port:port[3] in ("3389","23","22"),get_list_of_source)))
+    return list_sensitive_port
+
