@@ -8,11 +8,15 @@ def get_list_of_source():
     return for_return
 
 def sensitive_port():
-    get_list_of_source1 = get_list_of_source()
-    list_sensitive_port = list(filter(lambda port:port[3] in ("3389","23","22"),get_list_of_source1))
+    get_list_of_logi = get_list_of_log()
+    list_sensitive_port = list(filter(lambda port:port[3] in ("3389","23","22"),get_list_of_logi))
     return list_sensitive_port
 
 def big_size():
-    sensitive_port1 = sensitive_port()
-    list_big_size = list(filter(lambda item: int(item[5])>5000 ,sensitive_port1))
+    get_list_of_logi = get_list_of_log()
+    list_big_size = list(filter(lambda item: int(item[5])>5000 ,get_list_of_logi))
     return list_big_size
+
+def is_big():
+    get_list_of_logi = get_list_of_log()
+    return [row[:5] + ["LARGE" if int(row[5]) > 5000 else "NORMAL"] for row in get_list_of_logi]
